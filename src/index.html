@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>רציף | דשבורד שירות לקוחות</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <img class="site-header__logo" src="assets/logo.svg" alt="רציף" width="141" height="45">
+      <div class="site-header__text">
+        <h1>מוקד פניות שירות</h1>
+        <p id="data-date" hidden></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="kpi-heading">
+      <h2 id="kpi-heading" class="visually-hidden">מדדים עיקריים</h2>
+
+      <div class="notice" id="load-error" role="alert" hidden>
+        <p>טעינת הנתונים נכשלה</p>
+        <button type="button" id="retry">ניסיון נוסף</button>
+      </div>
+
+      <p class="notice" id="empty" role="status" hidden>אין פניות להצגה</p>
+
+      <ul class="kpi-grid" id="kpi-grid" aria-busy="true">
+        <li class="kpi" data-kpi="open">
+          <h3 class="kpi__title">פניות פתוחות</h3>
+          <p class="kpi__value"></p>
+          <p class="kpi__note">כל מה שטרם נפתר</p>
+        </li>
+        <li class="kpi" data-kpi="urgent">
+          <h3 class="kpi__title">
+            <svg class="kpi__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M12 3 22 21H2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M12 10v5M12 18v.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            פניות דחופות
+          </h3>
+          <p class="kpi__value"></p>
+          <p class="kpi__note">דורשות טיפול מיידי</p>
+        </li>
+        <li class="kpi" data-kpi="handling">
+          <h3 class="kpi__title">זמן טיפול ממוצע</h3>
+          <p class="kpi__value"></p>
+          <p class="kpi__note"></p>
+        </li>
+        <li class="kpi" data-kpi="csat" tabindex="0" aria-describedby="csat-sources">
+          <h3 class="kpi__title">שביעות רצון לקוחות</h3>
+          <p class="kpi__value"></p>
+          <p class="kpi__note"></p>
+          <p class="kpi__tooltip" id="csat-sources" role="tooltip"></p>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

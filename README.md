@@ -6,19 +6,37 @@ A customer service dashboard for "רציף", a **fictional** internet service pr
 
 The planned interface is in Hebrew, right-to-left, and works on both mobile and desktop.
 
-**Current status:** specification stage. There is no dashboard code yet, so there is nothing to run.
+**Current status:** the header and KPI cards are built. The rest of version 1 is still to come.
+
+## Run it
+
+The browser cannot load the data from a file opened directly, so start a local server from the project's root folder:
+
+```
+python -m http.server 8080 --bind 127.0.0.1
+```
+
+Then open <http://localhost:8080/src/>.
 
 ## Features
 
 ### Existing
 
-None yet. This section is updated as each feature is approved.
+- **Header:** logo, title and the date the data is correct to.
+- **KPI cards:**
+  - Open inquiries: everything not yet resolved.
+  - Urgent inquiries: open inquiries at the highest urgency, highlighted in orange when there are any.
+  - Average handling time: from opening to resolution, over resolved inquiries.
+  - Customer satisfaction: share of ratings that are 4 or 5. Hover, tap or focus the card to see the count per source.
+  - Loading, no-data and load-error states, the last with a retry button.
+  - Four cards in a row on desktop, two by two on smaller screens.
+
+Clicking the urgent card does nothing yet. It will filter the inquiries table once the table exists.
 
 ### Planned for version 1
 
 | Feature | What it does | Spec section |
 |---|---|---|
-| KPI cards | Open inquiries, urgent inquiries, average handling time, customer satisfaction | 5.2 |
 | Charts | Inquiries by topic, and by status or communication channel | 5.3 |
 | Inquiries table | Search, filtering by status and urgency, sorting, pagination | 5.4 |
 | Inquiry details | A panel that opens on click, with customer details and history | 5.5 |
@@ -28,12 +46,20 @@ Version 1 is read-only, with no login and no backend.
 ## Dummy Data
 
 - **Everything is invented:** the company, customers, representatives and inquiries. Phone numbers are placeholders.
-- **Location:** the data is currently in [SPEC.md](SPEC.md), section 7.4. The plan is to move it to `data/inquiries.json`.
+- **Location:** [data/inquiries.json](data/inquiries.json). Its schema is in [SPEC.md](SPEC.md), section 7.1.
 - **Contents:** 12 inquiries, `RZ-2026-00230` to `RZ-2026-00241`.
 - **Fixed reference time:** 22.12.2026, 12:00 (Israel time). The data does not update.
 - **Expected KPI values:** 6 open, 2 urgent, 14.7 hours average handling time, 80% satisfaction.
 
 Do not add real customer details to this data.
+
+## Folder structure
+
+```
+src/     dashboard code (page, styles, scripts, logo)
+data/    dummy data
+*.md     documentation, in the root folder
+```
 
 ## Documentation
 

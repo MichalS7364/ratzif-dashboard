@@ -1,0 +1,87 @@
+import { computeKpis } from './metrics.js';
+
+const DATA_URL = '../data/inquiries.json';
+
+const integer = new Intl.NumberFormat('he-IL');
+const oneDecimal = new Intl.NumberFormat('he-IL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const percent = new Intl.NumberFormat('he-IL', { style: 'percent', maximumFractionDigits: 0 });
+const dateTime = new Intl.DateTimeFormat('he-IL', {
+  timeZone: 'Asia/Jerusalem',
+  day: '2-digit', month: '2-digit', year: 'numeric',
+  hour: '2-digit', minute: '2-digit',
+});
+
+const $ = (selector) => document.querySelector(selector);
+
+function setCard(name, value, note, unit) {
+  const card = $(`[data-kpi="${name}"]`);
+  const valueElement = card.querySelector('.kpi__value');
+  valueElement.textContent = value;
+  if (unit) {
+    const unitElement = document.createElement('span');
+    unitElement.className = 'kpi__unit';
+    unitElement.textContent = unit;
+    valueElement.append(' ', unitElement);
+  }
+  if (note !== undefined) card.querySelector('.kpi__note').textContent = note;
+  return card;
+}
+
+function renderKpis(kpis) {
+  setCard('open', integer.format(kpis.open));
+
+  const urgentCard = setCard('urgent', integer.format(kpis.urgent));
+  urgentCard.classList.toggle('kpi--alert', kpis.urgent > 0);
+
+  if (kpis.avgHandlingHours === null) {
+    setCard('handling', '—', 'אין נתונים');
+  } else {
+    setCard(
+      'handling',
+      oneDecimal.format(kpis.avgHandlingHours),
+      kpis.resolvedCount === 1 ? 'לפי פנייה אחת שנפתרה' : `לפי ${integer.format(kpis.resolvedCount)} פניות שנפתרו`,
+      'שעות',
+    );
+  }
+
+  if (kpis.csat === null) {
+    setCard('csat', '—', 'אין נתונים');
+  } else {
+    setCard(
+      'csat',
+      percent.format(kpis.csat),
+      kpis.ratingCount === 1 ? 'מבוסס על דירוג אחד' : `מבוסס על ${integer.format(kpis.ratingCount)} דירוגים`,
+    );
+  }
+
+  const { survey, agentReport } = kpis.ratingsBySource;
+  $('#csat-sources').textContent =
+    `סקר לקוחות: ${integer.format(survey)}\nדיווח נציג: ${integer.format(agentReport)}`;
+}
+
+async function load() {
+  const grid = $('#kpi-grid');
+  $('#load-error').hidden = true;
+  $('#empty').hidden = true;
+  grid.hidden = false;
+  grid.setAttribute('aria-busy', 'true');
+
+  try {
+    const response = await fetch(DATA_URL);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const { meta, inquiries } = await response.json();
+
+    renderKpis(computeKpis(inquiries));
+    $('#data-date').textContent = `נתונים נכון ל־${dateTime.format(new Date(meta.generatedAt))}`;
+    $('#data-date').hidden = false;
+    $('#empty').hidden = inquiries.length > 0;
+    grid.setAttribute('aria-busy', 'false');
+  } catch (error) {
+    console.error('Loading inquiries failed:', error.message);
+    grid.hidden = true;
+    $('#load-error').hidden = false;
+  }
+}
+
+$('#retry').addEventListener('click', load);
+load();

@@ -257,17 +257,19 @@ The panel closes with the close button, `Esc` or a click on the backdrop. Focus 
 Recommended for a prototype: plain HTML, CSS and JavaScript (ES modules), with no build step and no chart library (the bars are HTML/CSS).
 
 ```
-/index.html
-/css/styles.css
-/js/app.js          load, state, wiring
-/js/metrics.js      KPI and chart calculations (pure functions)
-/js/table.js        search, filter, sort, pagination
-/js/details.js      details panel
-/data/inquiries.json
-/assets/logo.svg
+/src/index.html
+/src/css/styles.css
+/src/js/app.js          load, state, wiring
+/src/js/metrics.js      KPI and chart calculations (pure functions)
+/src/js/table.js        search, filter, sort, pagination
+/src/js/details.js      details panel
+/src/assets/logo.svg
+/src/assets/favicon.svg
+/data/inquiries.json    dummy data
+/README.md, /SPEC.md, /Practice.md
 ```
 
-- Serve over a local web server; browsers block loading the JSON from `file://`.
+- Serve the project root over a local web server and open `/src/`; browsers block loading the JSON from `file://`.
 - Insert data values with `textContent`, not `innerHTML`.
 - Keep customer names and phone numbers out of URLs and console logs.
 - Target: latest Chrome, Edge, Firefox and Safari; usable within 2 seconds with 500 inquiries.

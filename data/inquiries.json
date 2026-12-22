@@ -1,0 +1,126 @@
+{
+  "meta": { "company": "רציף", "generatedAt": "2026-12-22T12:00:00+02:00" },
+  "inquiries": [
+    {
+      "id": "RZ-2026-00241",
+      "customer": { "name": "נועה ברק", "accountId": "C-50318", "phone": "050-000-0001", "city": "חיפה", "plan": "סיבים 600", "routerModel": "RZ-Fiber X2" },
+      "subject": "אין חיבור לאינטרנט מהבוקר", "description": "נורית ה-PON בנתב מהבהבת באדום. הפעלה מחדש לא עזרה. הלקוח/ה עובד/ת מהבית.",
+      "topic": "internet_fault", "urgency": "urgent", "status": "in_progress", "channel": "phone",
+      "assignedRep": { "id": "rep-01", "name": "דניאל כהן" },
+      "openedAt": "2026-12-22T08:15:00+02:00", "updatedAt": "2026-12-22T09:00:00+02:00", "resolvedAt": null, "satisfaction": null,
+      "history": [
+        { "at": "2026-12-22T08:20:00+02:00", "by": "דניאל כהן", "text": "בוצע אתחול מרחוק ללא הצלחה." },
+        { "at": "2026-12-22T09:00:00+02:00", "by": "דניאל כהן", "text": "נפתחה בדיקה מול צוות התשתית." }
+      ]
+    },
+    {
+      "id": "RZ-2026-00240",
+      "customer": { "name": "אורי לוי", "accountId": "C-41277", "phone": "050-000-0002", "city": "באר שבע", "plan": "סיבים 1000", "routerModel": "RZ-Fiber X2" },
+      "subject": "ניתוקים כל כמה דקות", "description": "החיבור נופל שוב ושוב מאז אתמול אחר הצהריים, גם בכבל רשת.",
+      "topic": "disconnections", "urgency": "urgent", "status": "technician_scheduled", "channel": "whatsapp",
+      "assignedRep": { "id": "rep-02", "name": "מיכל אברהם" },
+      "openedAt": "2026-12-21T17:40:00+02:00", "updatedAt": "2026-12-22T08:30:00+02:00", "resolvedAt": null, "satisfaction": null,
+      "history": [
+        { "at": "2026-12-22T08:30:00+02:00", "by": "מיכל אברהם", "text": "תואם טכנאי ל-23.12 בין 08:00 ל-10:00." }
+      ]
+    },
+    {
+      "id": "RZ-2026-00239",
+      "customer": { "name": "תמר פרץ", "accountId": "C-38802", "phone": "050-000-0003", "city": "רחובות", "plan": "סיבים 300", "routerModel": "RZ-Home 5" },
+      "subject": "ה-Wi-Fi לא מגיע לחדר השינה", "description": "קליטה חלשה בחדרים המרוחקים מהנתב. מבקשים המלצה על מגדיל טווח.",
+      "topic": "router", "urgency": "medium", "status": "new", "channel": "chat",
+      "assignedRep": null,
+      "openedAt": "2026-12-22T10:05:00+02:00", "updatedAt": "2026-12-22T10:05:00+02:00", "resolvedAt": null, "satisfaction": null,
+      "history": []
+    },
+    {
+      "id": "RZ-2026-00238",
+      "customer": { "name": "יוסף חדד", "accountId": "C-29145", "phone": "050-000-0004", "city": "נתניה", "plan": "סיבים 600", "routerModel": "RZ-Home 5" },
+      "subject": "חיוב כפול בחשבונית דצמבר", "description": "מופיעים שני חיובים על אותה חבילה.",
+      "topic": "billing", "urgency": "low", "status": "waiting_customer", "channel": "email",
+      "assignedRep": { "id": "rep-03", "name": "רוני שפירא" },
+      "openedAt": "2026-12-20T11:20:00+02:00", "updatedAt": "2026-12-21T12:00:00+02:00", "resolvedAt": null, "satisfaction": null,
+      "history": [
+        { "at": "2026-12-21T12:00:00+02:00", "by": "רוני שפירא", "text": "נשלחה בקשה לצילום דף החיוב." }
+      ]
+    },
+    {
+      "id": "RZ-2026-00237",
+      "customer": { "name": "שירה מזרחי", "accountId": "C-61530", "phone": "050-000-0005", "city": "ירושלים", "plan": "סיבים 1000", "routerModel": "RZ-Fiber X2" },
+      "subject": "מהירות גלישה נמוכה מאוד", "description": "בדיקת מהירות מראה כ-40 מגה במקום 1000.",
+      "topic": "internet_fault", "urgency": "high", "status": "in_progress", "channel": "phone",
+      "assignedRep": { "id": "rep-01", "name": "דניאל כהן" },
+      "openedAt": "2026-12-21T09:30:00+02:00", "updatedAt": "2026-12-21T14:10:00+02:00", "resolvedAt": null, "satisfaction": null,
+      "history": []
+    },
+    {
+      "id": "RZ-2026-00236",
+      "customer": { "name": "אמיר נסאר", "accountId": "C-47009", "phone": "050-000-0006", "city": "נצרת", "plan": "סיבים 600", "routerModel": "RZ-Home 5" },
+      "subject": "ניתוקים בשעות הבוקר", "description": "החיבור מתנתק בין 07:00 ל-08:00 כמעט בכל יום.",
+      "topic": "disconnections", "urgency": "high", "status": "new", "channel": "phone",
+      "assignedRep": null,
+      "openedAt": "2026-12-22T07:50:00+02:00", "updatedAt": "2026-12-22T07:50:00+02:00", "resolvedAt": null, "satisfaction": null,
+      "history": []
+    },
+    {
+      "id": "RZ-2026-00235",
+      "customer": { "name": "ליאת גולן", "accountId": "C-33418", "phone": "050-000-0007", "city": "מודיעין", "plan": "סיבים 300", "routerModel": "RZ-Home 5" },
+      "subject": "איפוס סיסמת Wi-Fi", "description": "הסיסמה נשכחה לאחר החלפת מכשיר.",
+      "topic": "router", "urgency": "medium", "status": "resolved", "channel": "whatsapp",
+      "assignedRep": { "id": "rep-02", "name": "מיכל אברהם" },
+      "openedAt": "2026-12-19T10:00:00+02:00", "updatedAt": "2026-12-19T14:00:00+02:00", "resolvedAt": "2026-12-19T14:00:00+02:00",
+      "satisfaction": { "score": 5, "source": "survey" },
+      "history": []
+    },
+    {
+      "id": "RZ-2026-00234",
+      "customer": { "name": "איתי רוזן", "accountId": "C-52761", "phone": "050-000-0008", "city": "תל אביב", "plan": "סיבים 600", "routerModel": "RZ-Fiber X2" },
+      "subject": "בירור על עליית מחיר", "description": "המחיר החודשי עלה בתום תקופת המבצע.",
+      "topic": "billing", "urgency": "medium", "status": "resolved", "channel": "phone",
+      "assignedRep": { "id": "rep-03", "name": "רוני שפירא" },
+      "openedAt": "2026-12-18T09:00:00+02:00", "updatedAt": "2026-12-19T09:00:00+02:00", "resolvedAt": "2026-12-19T09:00:00+02:00",
+      "satisfaction": { "score": 4, "source": "survey" },
+      "history": []
+    },
+    {
+      "id": "RZ-2026-00233",
+      "customer": { "name": "מאיה דהן", "accountId": "C-44890", "phone": "050-000-0009", "city": "אשדוד", "plan": "סיבים 1000", "routerModel": "RZ-Fiber X2" },
+      "subject": "ניתוק מלא בעסק ביתי", "description": "אין אינטרנט כלל, מסוף הסליקה מושבת.",
+      "topic": "internet_fault", "urgency": "urgent", "status": "resolved", "channel": "phone",
+      "assignedRep": { "id": "rep-01", "name": "דניאל כהן" },
+      "openedAt": "2026-12-18T13:00:00+02:00", "updatedAt": "2026-12-18T19:00:00+02:00", "resolvedAt": "2026-12-18T19:00:00+02:00",
+      "satisfaction": { "score": 5, "source": "agent_report" },
+      "history": []
+    },
+    {
+      "id": "RZ-2026-00232",
+      "customer": { "name": "עומר ביטון", "accountId": "C-27604", "phone": "050-000-0010", "city": "פתח תקווה", "plan": "סיבים 300", "routerModel": "RZ-Home 5" },
+      "subject": "ניתוקים בזמן שיחות וידאו", "description": "שיחות וידאו נקטעות מספר פעמים בשעה.",
+      "topic": "disconnections", "urgency": "high", "status": "resolved", "channel": "chat",
+      "assignedRep": { "id": "rep-02", "name": "מיכל אברהם" },
+      "openedAt": "2026-12-17T08:00:00+02:00", "updatedAt": "2026-12-18T10:00:00+02:00", "resolvedAt": "2026-12-18T10:00:00+02:00",
+      "satisfaction": { "score": 2, "source": "survey" },
+      "history": []
+    },
+    {
+      "id": "RZ-2026-00231",
+      "customer": { "name": "הדס וקנין", "accountId": "C-58123", "phone": "050-000-0011", "city": "כפר סבא", "plan": "סיבים 600", "routerModel": "RZ-Home 5" },
+      "subject": "בקשה להחלפת נתב ישן", "description": "הנתב מתחמם ונדרש אתחול תכוף.",
+      "topic": "router", "urgency": "low", "status": "resolved", "channel": "email",
+      "assignedRep": { "id": "rep-03", "name": "רוני שפירא" },
+      "openedAt": "2026-12-16T15:00:00+02:00", "updatedAt": "2026-12-17T09:00:00+02:00", "resolvedAt": "2026-12-17T09:00:00+02:00",
+      "satisfaction": { "score": 4, "source": "survey" },
+      "history": []
+    },
+    {
+      "id": "RZ-2026-00230",
+      "customer": { "name": "גיא אלון", "accountId": "C-36652", "phone": "050-000-0012", "city": "הרצליה", "plan": "סיבים 1000", "routerModel": "RZ-Fiber X2" },
+      "subject": "אתרים מסוימים לא נטענים", "description": "חלק מהאתרים לא נפתחים מהרשת הביתית.",
+      "topic": "internet_fault", "urgency": "medium", "status": "resolved", "channel": "whatsapp",
+      "assignedRep": { "id": "rep-01", "name": "דניאל כהן" },
+      "openedAt": "2026-12-15T10:00:00+02:00", "updatedAt": "2026-12-15T20:00:00+02:00", "resolvedAt": "2026-12-15T20:00:00+02:00",
+      "satisfaction": null,
+      "history": []
+    }
+  ]
+}

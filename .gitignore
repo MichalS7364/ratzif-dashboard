@@ -1,0 +1,14 @@
+# Local tool settings
+.claude/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Temporary and OS files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
