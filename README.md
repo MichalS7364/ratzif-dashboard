@@ -6,7 +6,7 @@ A customer service dashboard for "רציף", a **fictional** internet service pr
 
 The planned interface is in Hebrew, right-to-left, and works on both mobile and desktop.
 
-**Current status:** the header and KPI cards are built. The rest of version 1 is still to come.
+**Current status:** the header, KPI cards and charts are built. The rest of version 1 is still to come.
 
 ## Run it
 
@@ -31,13 +31,19 @@ Then open <http://localhost:8080/src/>.
   - Loading, no-data and load-error states, the last with a retry button.
   - Four cards in a row on desktop, two by two on smaller screens.
 
+- **Charts:**
+  - Inquiries by topic.
+  - Inquiries by status or by communication channel, switched with tabs.
+  - Hover, tap or focus a bar to see its count and share of the total.
+  - A hidden data table for screen readers.
+  - Side by side on desktop, stacked on smaller screens.
+
 Clicking the urgent card does nothing yet. It will filter the inquiries table once the table exists.
 
 ### Planned for version 1
 
 | Feature | What it does | Spec section |
 |---|---|---|
-| Charts | Inquiries by topic, and by status or communication channel | 5.3 |
 | Inquiries table | Search, filtering by status and urgency, sorting, pagination | 5.4 |
 | Inquiry details | A panel that opens on click, with customer details and history | 5.5 |
 

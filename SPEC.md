@@ -261,6 +261,8 @@ Recommended for a prototype: plain HTML, CSS and JavaScript (ES modules), with n
 /src/css/styles.css
 /src/js/app.js          load, state, wiring
 /src/js/metrics.js      KPI and chart calculations (pure functions)
+/src/js/charts.js       bar charts and tabs
+/src/js/labels.js       Hebrew labels for enum values
 /src/js/table.js        search, filter, sort, pagination
 /src/js/details.js      details panel
 /src/assets/logo.svg

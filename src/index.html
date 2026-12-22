@@ -63,6 +63,29 @@
         </li>
       </ul>
     </section>
+
+    <section class="charts" id="charts" aria-labelledby="charts-heading" aria-busy="true">
+      <h2 id="charts-heading" class="visually-hidden">גרפים</h2>
+
+      <div class="chart-card">
+        <h3 class="chart-card__title">פניות לפי נושא</h3>
+        <div class="chart" id="chart-topic" data-title="פניות לפי נושא"></div>
+      </div>
+
+      <div class="chart-card">
+        <h3 class="visually-hidden">פניות לפי סטטוס או ערוץ פנייה</h3>
+        <div class="tabs" role="tablist" aria-label="חלוקת הפניות">
+          <button type="button" role="tab" id="tab-status" aria-controls="panel-status" aria-selected="true">לפי סטטוס</button>
+          <button type="button" role="tab" id="tab-channel" aria-controls="panel-channel" aria-selected="false" tabindex="-1">לפי ערוץ פנייה</button>
+        </div>
+        <div role="tabpanel" id="panel-status" aria-labelledby="tab-status">
+          <div class="chart" id="chart-status" data-title="פניות לפי סטטוס"></div>
+        </div>
+        <div role="tabpanel" id="panel-channel" aria-labelledby="tab-channel" hidden>
+          <div class="chart" id="chart-channel" data-title="פניות לפי ערוץ פנייה"></div>
+        </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>

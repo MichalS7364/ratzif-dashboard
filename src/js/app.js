@@ -1,4 +1,5 @@
 import { computeKpis } from './metrics.js';
+import { renderCharts, setUpTabs } from './charts.js';
 
 const DATA_URL = '../data/inquiries.json';
 
@@ -65,6 +66,9 @@ async function load() {
   $('#empty').hidden = true;
   grid.hidden = false;
   grid.setAttribute('aria-busy', 'true');
+  const charts = $('#charts');
+  charts.hidden = false;
+  charts.setAttribute('aria-busy', 'true');
 
   try {
     const response = await fetch(DATA_URL);
@@ -72,6 +76,8 @@ async function load() {
     const { meta, inquiries } = await response.json();
 
     renderKpis(computeKpis(inquiries));
+    renderCharts(inquiries);
+    charts.setAttribute('aria-busy', 'false');
     $('#data-date').textContent = `נתונים נכון ל־${dateTime.format(new Date(meta.generatedAt))}`;
     $('#data-date').hidden = false;
     $('#empty').hidden = inquiries.length > 0;
@@ -79,9 +85,11 @@ async function load() {
   } catch (error) {
     console.error('Loading inquiries failed:', error.message);
     grid.hidden = true;
+    charts.hidden = true;
     $('#load-error').hidden = false;
   }
 }
 
 $('#retry').addEventListener('click', load);
+setUpTabs($('[role="tablist"]'));
 load();

@@ -135,6 +135,115 @@ main.container { padding-block: 24px; }
 .kpi:hover .kpi__tooltip,
 .kpi:focus .kpi__tooltip { visibility: visible; }
 
+/* Charts */
+.charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-block-start: 16px;
+}
+
+.chart-card {
+  padding: 16px;
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.chart-card__title {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  border-block-end: 1px solid var(--gray-300);
+}
+
+.tabs button {
+  min-block-size: 44px;
+  padding-inline: 12px;
+  background: none;
+  color: var(--gray-600);
+  border: 0;
+  border-block-end: 3px solid transparent;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tabs button[aria-selected="true"] {
+  color: var(--blue-700);
+  border-block-end-color: var(--blue-700);
+}
+
+.chart { padding-block-start: 8px; }
+
+/* Room for five rows, so switching tabs does not move the page. */
+[role="tabpanel"] .chart,
+.charts[aria-busy="true"] .chart { min-block-size: 228px; }
+
+.bar-list { padding: 0; list-style: none; }
+
+.bar-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr) 2ch;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  border-radius: 6px;
+}
+
+.bar-row:hover, .bar-row:focus { background: var(--blue-050); }
+
+.bar-row__label { padding-inline-start: 4px; }
+
+.bar-row__track {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  border-inline-start: 1px solid var(--control-border);
+}
+
+.bar-row__bar {
+  block-size: 20px;
+  background: var(--blue-500);
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px;
+}
+
+.bar-row__count { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.bar-row__tooltip {
+  position: absolute;
+  inset-block-end: calc(100% - 4px);
+  inset-inline-end: 0;
+  z-index: 1;
+  padding: 4px 12px;
+  background: var(--navy-900);
+  color: var(--white);
+  border-radius: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.bar-row:hover .bar-row__tooltip,
+.bar-row:focus .bar-row__tooltip { visibility: visible; }
+
+.charts[aria-busy="true"] .chart {
+  background: var(--blue-050);
+  border-radius: 6px;
+  animation: pulse 1.2s ease-in-out infinite alternate;
+}
+
 /* Loading skeleton */
 .kpi-grid[aria-busy="true"] :is(.kpi__value, .kpi__note) {
   min-block-size: 1.2em;
@@ -147,7 +256,8 @@ main.container { padding-block: 24px; }
 @keyframes pulse { to { opacity: 0.45; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .kpi-grid[aria-busy="true"] :is(.kpi__value, .kpi__note) { animation: none; }
+  .kpi-grid[aria-busy="true"] :is(.kpi__value, .kpi__note),
+  .charts[aria-busy="true"] .chart { animation: none; }
 }
 
 /* Load error and empty data */
@@ -179,4 +289,5 @@ main.container { padding-block: 24px; }
 
 @media (min-width: 1024px) {
   .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

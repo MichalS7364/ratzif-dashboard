@@ -4,6 +4,14 @@ const HOUR_MS = 36e5;
 
 export const isOpen = (inquiry) => inquiry.status !== 'resolved';
 
+// Counts inquiries per value of `field`. Every key is returned, including those with zero.
+export function countBy(inquiries, field, keys) {
+  return keys.map((key) => {
+    const count = inquiries.filter((q) => q[field] === key).length;
+    return { key, count, share: inquiries.length ? count / inquiries.length : 0 };
+  });
+}
+
 export function computeKpis(inquiries) {
   const open = inquiries.filter(isOpen);
   const resolved = inquiries.filter((q) => !isOpen(q) && q.resolvedAt);
