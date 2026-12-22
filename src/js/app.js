@@ -1,18 +1,16 @@
 import { computeKpis } from './metrics.js';
 import { renderCharts, setUpTabs } from './charts.js';
+import { createTable } from './table.js';
+import { dateTime } from './dom.js';
 
 const DATA_URL = '../data/inquiries.json';
 
 const integer = new Intl.NumberFormat('he-IL');
 const oneDecimal = new Intl.NumberFormat('he-IL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const percent = new Intl.NumberFormat('he-IL', { style: 'percent', maximumFractionDigits: 0 });
-const dateTime = new Intl.DateTimeFormat('he-IL', {
-  timeZone: 'Asia/Jerusalem',
-  day: '2-digit', month: '2-digit', year: 'numeric',
-  hour: '2-digit', minute: '2-digit',
-});
 
 const $ = (selector) => document.querySelector(selector);
+const table = createTable($('#inquiries'));
 
 function setCard(name, value, note, unit) {
   const card = $(`[data-kpi="${name}"]`);
@@ -69,6 +67,9 @@ async function load() {
   const charts = $('#charts');
   charts.hidden = false;
   charts.setAttribute('aria-busy', 'true');
+  const inquiriesSection = $('#inquiries');
+  inquiriesSection.hidden = false;
+  inquiriesSection.setAttribute('aria-busy', 'true');
 
   try {
     const response = await fetch(DATA_URL);
@@ -78,6 +79,9 @@ async function load() {
     renderKpis(computeKpis(inquiries));
     renderCharts(inquiries);
     charts.setAttribute('aria-busy', 'false');
+    table.setData(inquiries);
+    inquiriesSection.hidden = inquiries.length === 0;
+    inquiriesSection.setAttribute('aria-busy', 'false');
     $('#data-date').textContent = `נתונים נכון ל־${dateTime.format(new Date(meta.generatedAt))}`;
     $('#data-date').hidden = false;
     $('#empty').hidden = inquiries.length > 0;
@@ -86,10 +90,12 @@ async function load() {
     console.error('Loading inquiries failed:', error.message);
     grid.hidden = true;
     charts.hidden = true;
+    inquiriesSection.hidden = true;
     $('#load-error').hidden = false;
   }
 }
 
 $('#retry').addEventListener('click', load);
+$('[data-kpi="urgent"] .kpi__action').addEventListener('click', () => table.showUrgent());
 setUpTabs($('[role="tablist"]'));
 load();

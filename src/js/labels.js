@@ -16,6 +16,13 @@ export const STATUSES = {
   resolved: 'נפתרה',
 };
 
+export const URGENCIES = {
+  low: 'נמוכה',
+  medium: 'בינונית',
+  high: 'גבוהה',
+  urgent: 'דחופה',
+};
+
 export const CHANNELS = {
   phone: 'טלפון',
   whatsapp: 'וואטסאפ',

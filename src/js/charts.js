@@ -2,6 +2,7 @@
 
 import { countBy } from './metrics.js';
 import { TOPICS, STATUSES, CHANNELS } from './labels.js';
+import { element } from './dom.js';
 
 const integer = new Intl.NumberFormat('he-IL');
 const percent = new Intl.NumberFormat('he-IL', { style: 'percent', maximumFractionDigits: 0 });
@@ -11,13 +12,6 @@ const CHARTS = [
   { id: 'chart-status', field: 'status', labels: STATUSES, sortByCount: false },
   { id: 'chart-channel', field: 'channel', labels: CHANNELS, sortByCount: true },
 ];
-
-function element(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
 
 function barRow({ label, count, share }, max) {
   const amount = count === 1 ? 'פנייה אחת' : `${integer.format(count)} פניות`;

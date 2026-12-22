@@ -41,11 +41,11 @@
         </li>
         <li class="kpi" data-kpi="urgent">
           <h3 class="kpi__title">
-            <svg class="kpi__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <svg class="kpi__icon" data-warning-icon viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
               <path d="M12 3 22 21H2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
               <path d="M12 10v5M12 18v.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
             </svg>
-            פניות דחופות
+            <button type="button" class="kpi__action" aria-controls="inquiries">פניות דחופות</button>
           </h3>
           <p class="kpi__value"></p>
           <p class="kpi__note">דורשות טיפול מיידי</p>
@@ -85,6 +85,82 @@
           <div class="chart" id="chart-channel" data-title="פניות לפי ערוץ פנייה"></div>
         </div>
       </div>
+    </section>
+
+    <section class="inquiries" id="inquiries" aria-labelledby="inquiries-heading" aria-busy="true">
+      <h2 id="inquiries-heading" tabindex="-1">רשימת פניות</h2>
+
+      <div class="toolbar">
+        <input type="search" class="toolbar__search" autocomplete="off"
+               placeholder="חיפוש לפי מספר פנייה, שם לקוח או נושא"
+               aria-label="חיפוש לפי מספר פנייה, שם לקוח או נושא">
+
+        <details class="filter" data-filter="statuses">
+          <summary class="button">סטטוס <span class="filter__badge" hidden></span></summary>
+          <fieldset class="filter__menu">
+            <legend class="visually-hidden">סטטוס</legend>
+            <div data-options="statuses"></div>
+          </fieldset>
+        </details>
+
+        <details class="filter" data-filter="urgencies">
+          <summary class="button">דחיפות <span class="filter__badge" hidden></span></summary>
+          <fieldset class="filter__menu">
+            <legend class="visually-hidden">דחיפות</legend>
+            <div data-options="urgencies"></div>
+          </fieldset>
+        </details>
+
+        <button type="button" class="button filters-toggle" aria-haspopup="dialog">סינון <span class="filter__badge" hidden></span></button>
+        <button type="button" class="button button--quiet" data-clear hidden>ניקוי סינון</button>
+      </div>
+
+      <p class="inquiries__count" aria-live="polite"></p>
+
+      <div class="notice no-results" hidden>
+        <p>לא נמצאו פניות התואמות לחיפוש</p>
+        <button type="button" data-clear>ניקוי סינון</button>
+      </div>
+
+      <div class="inquiries__body">
+        <div class="table-wrap">
+          <table aria-labelledby="inquiries-heading">
+            <thead>
+              <tr>
+                <th scope="col" data-sort="id"><button type="button">מספר פנייה</button></th>
+                <th scope="col">שם לקוח</th>
+                <th scope="col">נושא</th>
+                <th scope="col" class="col-wide">קטגוריה</th>
+                <th scope="col" data-sort="urgency"><button type="button">דחיפות</button></th>
+                <th scope="col" data-sort="status"><button type="button">סטטוס</button></th>
+                <th scope="col" class="col-wide">ערוץ</th>
+                <th scope="col" class="col-wide">נציג מטפל</th>
+                <th scope="col" data-sort="openedAt"><button type="button">תאריך פתיחה</button></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <ul class="inquiry-cards"></ul>
+      </div>
+
+      <nav class="pagination" aria-label="דפים" hidden></nav>
+
+      <dialog class="sheet" aria-labelledby="sheet-title">
+        <h3 id="sheet-title">סינון</h3>
+        <fieldset>
+          <legend>סטטוס</legend>
+          <div data-options="statuses"></div>
+        </fieldset>
+        <fieldset>
+          <legend>דחיפות</legend>
+          <div data-options="urgencies"></div>
+        </fieldset>
+        <div class="sheet__actions">
+          <button type="button" class="button" data-clear>ניקוי סינון</button>
+          <button type="button" class="button button--primary" data-close>הצגת התוצאות</button>
+        </div>
+      </dialog>
     </section>
   </main>
 </body>
