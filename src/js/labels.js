@@ -23,6 +23,11 @@ export const URGENCIES = {
   urgent: 'דחופה',
 };
 
+export const SOURCES = {
+  survey: 'סקר לקוחות',
+  agent_report: 'דיווח נציג',
+};
+
 export const CHANNELS = {
   phone: 'טלפון',
   whatsapp: 'וואטסאפ',

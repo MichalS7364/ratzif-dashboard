@@ -1,6 +1,7 @@
 import { computeKpis } from './metrics.js';
 import { renderCharts, setUpTabs } from './charts.js';
 import { createTable } from './table.js';
+import { createDetails } from './details.js';
 import { dateTime } from './dom.js';
 
 const DATA_URL = '../data/inquiries.json';
@@ -10,7 +11,8 @@ const oneDecimal = new Intl.NumberFormat('he-IL', { minimumFractionDigits: 1, ma
 const percent = new Intl.NumberFormat('he-IL', { style: 'percent', maximumFractionDigits: 0 });
 
 const $ = (selector) => document.querySelector(selector);
-const table = createTable($('#inquiries'));
+const details = createDetails($('#details'), { onClose: (id) => table.focusInquiry(id) });
+const table = createTable($('#inquiries'), { onOpen: details.open });
 
 function setCard(name, value, note, unit) {
   const card = $(`[data-kpi="${name}"]`);

@@ -163,5 +163,22 @@
       </dialog>
     </section>
   </main>
+
+  <dialog class="details" id="details" aria-labelledby="details-title">
+    <div class="details__inner">
+      <header class="details__header">
+        <div>
+          <p class="details__id"></p>
+          <h2 id="details-title"></h2>
+          <div class="details__badges"></div>
+        </div>
+        <button type="button" class="button" data-close-details>
+          <span class="details__close-wide">סגירה <span aria-hidden="true">✕</span></span>
+          <span class="details__close-narrow"><span aria-hidden="true">→</span> חזרה</span>
+        </button>
+      </header>
+      <div class="details__body"></div>
+    </div>
+  </dialog>
 </body>
 </html>

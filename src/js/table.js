@@ -2,7 +2,7 @@
 
 import { isOpen } from './metrics.js';
 import { TOPICS, STATUSES, CHANNELS, URGENCIES } from './labels.js';
-import { element, dateTime } from './dom.js';
+import { element, dateTime, ltr, urgencyBadge } from './dom.js';
 
 export const PAGE_SIZE = 10;
 const SEARCH_DELAY_MS = 200;
@@ -52,34 +52,28 @@ export function queryInquiries(inquiries, { search, statuses, urgencies, sort, p
   };
 }
 
-function inquiryId(id) {
-  const node = element('bdi', 'inquiry-id', id);
-  node.dir = 'ltr';
-  return node;
-}
-
-function urgencyBadge(urgency) {
-  const badge = element('span', `badge badge--${urgency}`, URGENCIES[urgency]);
-  if (urgency === 'urgent') {
-    const icon = document.querySelector('[data-warning-icon]').cloneNode(true);
-    icon.removeAttribute('data-warning-icon');
-    icon.setAttribute('class', 'badge__icon');
-    badge.prepend(icon);
-  }
-  return badge;
-}
-
 const isUrgentOpen = (q) => q.urgency === 'urgent' && isOpen(q);
+
+// A real button gives keyboard and screen reader users something to activate.
+function openButton(className) {
+  const button = element('button', className);
+  button.type = 'button';
+  button.setAttribute('aria-haspopup', 'dialog');
+  return button;
+}
 
 function tableRow(q) {
   const row = element('tr', isUrgentOpen(q) ? 'is-urgent' : '');
+  row.dataset.id = q.id;
+  const open = openButton('row-open');
+  open.append(ltr(q.id));
   const cell = (content, className) => {
     const td = element('td', className);
     td.append(content);
     row.append(td);
   };
 
-  cell(inquiryId(q.id));
+  cell(open);
   cell(q.customer.name);
   cell(q.subject);
   cell(TOPICS[q.topic], 'col-wide');
@@ -92,18 +86,22 @@ function tableRow(q) {
 }
 
 function card(q) {
-  const item = element('li', isUrgentOpen(q) ? 'inquiry-card is-urgent' : 'inquiry-card');
-  const top = element('div', 'inquiry-card__top');
-  top.append(urgencyBadge(q.urgency), inquiryId(q.id));
-  item.append(
+  const button = openButton(isUrgentOpen(q) ? 'inquiry-card is-urgent' : 'inquiry-card');
+  button.dataset.id = q.id;
+  const top = element('span', 'inquiry-card__top');
+  top.append(urgencyBadge(q.urgency), ltr(q.id));
+  button.append(
     top,
-    element('p', 'inquiry-card__subject', q.subject),
-    element('p', 'inquiry-card__meta', `${q.customer.name} · ${STATUSES[q.status]}`),
+    element('span', 'inquiry-card__subject', q.subject),
+    element('span', 'inquiry-card__meta', `${q.customer.name} · ${STATUSES[q.status]}`),
   );
+
+  const item = element('li');
+  item.append(button);
   return item;
 }
 
-export function createTable(root) {
+export function createTable(root, { onOpen }) {
   const find = (selector) => root.querySelector(selector);
   const findAll = (selector) => [...root.querySelectorAll(selector)];
 
@@ -216,6 +214,13 @@ export function createTable(root) {
   });
 
   root.addEventListener('click', (event) => {
+    const entry = event.target.closest('[data-id]');
+    if (entry) {
+      // Dragging to select text in a row should not open it.
+      if (!String(getSelection())) onOpen(inquiries.find((q) => q.id === entry.dataset.id));
+      return;
+    }
+
     const button = event.target.closest('button');
     if (!button) return;
 
@@ -259,6 +264,12 @@ export function createTable(root) {
     setData(data) {
       inquiries = data;
       render();
+    },
+    // Returns focus to the row or card of an inquiry, whichever is on screen.
+    focusInquiry(id) {
+      const entry = findAll(`[data-id="${id}"]`).find((node) => node.getClientRects().length);
+      const target = entry?.matches('button') ? entry : entry?.querySelector('button');
+      target?.focus({ preventScroll: true });
     },
     showUrgent() {
       if (!inquiries.length) return;
