@@ -4,7 +4,7 @@ import { createTable } from './table.js';
 import { createDetails } from './details.js';
 import { dateTime } from './dom.js';
 
-const DATA_URL = '../data/inquiries.json';
+const DATA_URL = 'data/inquiries.json';
 
 const integer = new Intl.NumberFormat('he-IL');
 const oneDecimal = new Intl.NumberFormat('he-IL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

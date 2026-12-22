@@ -16,7 +16,7 @@ The browser cannot load the data from a file opened directly, so start a local s
 python -m http.server 8080 --bind 127.0.0.1
 ```
 
-Then open <http://localhost:8080/src/>.
+Then open <http://localhost:8080/>.
 
 ## Features
 
@@ -68,9 +68,12 @@ Do not add real customer details to this data.
 ## Folder structure
 
 ```
-src/     dashboard code (page, styles, scripts, logo)
-data/    dummy data
-*.md     documentation, in the root folder
+index.html   the dashboard page
+css/         styles
+js/          scripts
+assets/      logo and favicon
+data/        dummy data
+*.md         documentation
 ```
 
 ## Documentation
