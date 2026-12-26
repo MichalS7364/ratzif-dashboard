@@ -3,8 +3,8 @@ import { renderCharts, setUpTabs } from './charts.js';
 import { createTable } from './table.js';
 import { createDetails } from './details.js';
 import { dateTime } from './dom.js';
+import { API_URL } from './config.js';
 
-const DATA_URL = 'data/inquiries.json';
 
 const integer = new Intl.NumberFormat('he-IL');
 const oneDecimal = new Intl.NumberFormat('he-IL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -60,10 +60,21 @@ function renderKpis(kpis) {
     `סקר לקוחות: ${integer.format(survey)}\nדיווח נציג: ${integer.format(agentReport)}`;
 }
 
+// Rows the Worker could not read are reported, so the figures are never quietly wrong.
+function showSkipped(skipped) {
+  if (!skipped.length) return;
+  console.warn('Rows left out:', skipped.map((row) => `${row.id}: ${row.problems.join(', ')}`).join(' | '));
+  $('#skipped').textContent = skipped.length === 1
+    ? 'פנייה אחת לא נטענה כי חסרים בה נתונים או שהם שגויים'
+    : `${integer.format(skipped.length)} פניות לא נטענו כי חסרים בהן נתונים או שהם שגויים`;
+  $('#skipped').hidden = false;
+}
+
 async function load() {
   const grid = $('#kpi-grid');
   $('#load-error').hidden = true;
   $('#empty').hidden = true;
+  $('#skipped').hidden = true;
   grid.hidden = false;
   grid.setAttribute('aria-busy', 'true');
   const charts = $('#charts');
@@ -74,10 +85,11 @@ async function load() {
   inquiriesSection.setAttribute('aria-busy', 'true');
 
   try {
-    const response = await fetch(DATA_URL);
+    const response = await fetch(API_URL);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const { meta, inquiries } = await response.json();
 
+    showSkipped(meta.skipped ?? []);
     renderKpis(computeKpis(inquiries));
     renderCharts(inquiries);
     charts.setAttribute('aria-busy', 'false');

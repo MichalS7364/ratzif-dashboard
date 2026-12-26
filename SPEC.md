@@ -20,9 +20,9 @@ Build a single dashboard that centralizes customer inquiries about internet conn
 
 | In scope | Out of scope |
 |---|---|
-| Read-only dashboard on mock JSON data | Creating or editing inquiries |
+| Read-only dashboard on invented data held in Airtable | Creating or editing inquiries |
 | KPI cards, charts, inquiries table, details panel | Login, roles and permissions |
-| Search, filter, sort, pagination | Backend, database, live updates |
+| Search, filter, sort, pagination | Writing to Airtable, live updates |
 | Hebrew RTL, mobile and desktop | Other languages, dark mode |
 
 ---
@@ -260,6 +260,7 @@ Recommended for a prototype: plain HTML, CSS and JavaScript (ES modules), with n
 /index.html
 /css/styles.css
 /js/app.js          load, state, wiring
+/js/config.js       public address of the Worker
 /js/metrics.js      KPI and chart calculations (pure functions)
 /js/charts.js       bar charts and tabs
 /js/labels.js       Hebrew labels for enum values
@@ -268,16 +269,28 @@ Recommended for a prototype: plain HTML, CSS and JavaScript (ES modules), with n
 /js/details.js      details panel
 /assets/logo.svg
 /assets/favicon.svg
-/data/inquiries.json    dummy data
+/data/inquiries.json    sample data (not read by the site)
+/worker/worker.js       Cloudflare Worker that reads Airtable
 /README.md, /SPEC.md, /Practice.md
 ```
 
-- Serve the project root over a local web server; browsers block loading the JSON from `file://`.
+- Serve the project root over a local web server on port 8080 or 8001; the Worker allows only these two local addresses and the published site.
 - Insert data values with `textContent`, not `innerHTML`.
 - Keep customer names and phone numbers out of URLs and console logs.
 - Target: latest Chrome, Edge, Firefox and Safari; usable within 2 seconds with 500 inquiries.
 
-### 6.1 Accessibility
+### 6.1 Data source
+
+`Browser → Cloudflare Worker → Airtable table "Inquiries"`
+
+- The Airtable token is read-only and is stored, with the base ID, as a Worker secret (`AIRTABLE_TOKEN`, `AIRTABLE_BASE_ID`). It never appears in the code, the repository or the browser.
+- The site is public and so is the Worker's address: **anyone can read the rows it returns.** The table must hold invented data only. Restricting origins stops other web pages from reading the reply, not direct requests.
+- The Worker returns only the fields listed in section 7.5, so other columns are not exposed.
+- It reads all pages of the table and keeps the result for 60 seconds.
+- `meta.generatedAt` is the time the table was read.
+- A row that cannot be shown is left out and listed in `meta.skipped` (ID and field names, no values), and the dashboard says how many were left out.
+
+### 6.2 Accessibility
 
 WCAG 2.1 AA: semantic landmarks and a real `<table>`, full keyboard operation, visible 2px `--blue-500` focus ring, `aria-sort` on sortable headers, result count announced through `aria-live="polite"`, and `prefers-reduced-motion` respected.
 
@@ -510,6 +523,24 @@ Format `RZ-YYYY-NNNNN`. The sample set runs from `RZ-2026-00230` to `RZ-2026-002
   ]
 }
 ```
+
+---
+
+### 7.5 Airtable columns
+
+All columns are text. Names ignore case and underscores, so `customer_accountId` and `customer_account_id` are the same.
+
+| Column | Content |
+|---|---|
+| `id`, `subject`, `customer_name` | Required |
+| `topic`, `urgency`, `status`, `channel` | Required, the English values of section 7.2 |
+| `openedAt` | Required, ISO 8601 with time zone, e.g. `2026-12-22T08:15:00+02:00` |
+| `resolvedAt` | Same format; required when `status` is `resolved` |
+| `updatedAt` | Same format; defaults to `openedAt` |
+| `description`, `customer_accountId`, `customer_phone`, `customer_city`, `customer_plan`, `customer_routerModel` | Optional |
+| `assignedRep_id`, `assignedRep_name` | Optional; no name means unassigned |
+| `satisfaction_score`, `satisfaction_source` | Optional; 1 to 5, and `survey` or `agent_report` |
+| `history` | Optional; a JSON array of `{at, by, text}` |
 
 ---
 

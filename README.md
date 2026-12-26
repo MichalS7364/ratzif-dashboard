@@ -6,11 +6,13 @@ A customer service dashboard for "רציף", a **fictional** internet service pr
 
 The planned interface is in Hebrew, right-to-left, and works on both mobile and desktop.
 
-**Current status:** all version 1 features are built.
+**Current status:** all version 1 features are built. The data now comes from Airtable.
 
 ## Run it
 
-The browser cannot load the data from a file opened directly, so start a local server from the project's root folder:
+Published site: <https://michals7364.github.io/ratzif-dashboard/>
+
+The data comes from the Cloudflare Worker named in [js/config.js](js/config.js). To run locally, start a server from the project's root folder:
 
 ```
 python -m http.server 8080 --bind 127.0.0.1
@@ -53,15 +55,28 @@ Then open <http://localhost:8080/>.
   - Closes with the close button, Esc or a click outside, and returns to the same place in the list.
   - A side panel on desktop and tablet, full screen on phones.
 
-Version 1 is read-only, with no login and no backend.
+Version 1 is read-only, with no login.
+
+## Data source
+
+The browser asks a Cloudflare Worker, and the Worker reads the Airtable table `Inquiries`. The columns are listed in [SPEC.md](SPEC.md), section 7.5.
+
+### Setting up the Worker
+
+1. In the Cloudflare dashboard, open **Workers & Pages**, **Create application**, **Start with Hello World!**, and name the Worker `ratzif-api`.
+2. Edit its code, replace everything with [worker/worker.js](worker/worker.js), and deploy.
+3. Under the Worker's **Settings**, **Runtime variables and secrets**, select **Add variable** and add `AIRTABLE_TOKEN` and `AIRTABLE_BASE_ID`, both marked **Secret**. Deploy.
+4. Put the Worker's address in `js/config.js`.
+
+**Never write the token in any file of this repository.** The Worker's address is public, so anyone can read the table through it: keep invented data only.
 
 ## Dummy Data
 
 - **Everything is invented:** the company, customers, representatives and inquiries. Phone numbers are placeholders.
-- **Location:** [data/inquiries.json](data/inquiries.json). Its schema is in [SPEC.md](SPEC.md), section 7.1.
+- **Location:** the Airtable table. [data/inquiries.json](data/inquiries.json) is the original sample, which the site no longer reads. Its schema is in [SPEC.md](SPEC.md), section 7.1.
 - **Contents:** 12 inquiries, `RZ-2026-00230` to `RZ-2026-00241`.
-- **Fixed reference time:** 22.12.2026, 12:00 (Israel time). The data does not update.
-- **Expected KPI values:** 6 open, 2 urgent, 14.7 hours average handling time, 80% satisfaction.
+- **Date on screen:** the time the table was last read.
+- **Expected KPI values for the sample:** 6 open, 2 urgent, 14.7 hours average handling time, 80% satisfaction.
 
 Do not add real customer details to this data.
 
@@ -72,7 +87,8 @@ index.html   the dashboard page
 css/         styles
 js/          scripts
 assets/      logo and favicon
-data/        dummy data
+data/        sample data
+worker/      Cloudflare Worker
 *.md         documentation
 ```
 
